@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 246 249 252;
+    /* mnz-surface */
+    --foreground: 20 35 60;
+    /* mnz-navy */
+  }
+
+  body {
+    @apply bg-mnz-surface text-mnz-navy antialiased font-sans selection:bg-mnz-coral/20 selection:text-mnz-coral;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply tracking-tight font-bold;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-xl border border-white/40 shadow-soft;
+  }
+
+  .glass-dark {
+    @apply bg-mnz-navy/90 backdrop-blur-xl border border-white/10;
+  }
+
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+}
+
+@layer components {
+
+  /* Cards */
+  .card-premium {
+    @apply bg-white rounded-3xl border-none shadow-soft transition-all duration-500 hover:shadow-xl hover:shadow-mnz-navy/5 p-6;
+  }
+
+  /* Inputs */
+  .input-primary {
+    @apply flex h-14 w-full rounded-2xl border-none bg-mnz-surface/80 px-5 py-3 text-base ring-offset-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mnz-blue/40 focus:bg-white transition-all duration-300 shadow-inner;
+  }
+
+  /* Buttons - Monzo style: bubbly and rounded */
+  .btn-primary {
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-full text-base font-bold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mnz-navy focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-mnz-navy text-white hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 h-14 px-8 shadow-sm;
+  }
+
+  .btn-coral {
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-full text-base font-bold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mnz-coral focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-mnz-coral text-white hover:opacity-90 hover:shadow-coral hover:-translate-y-0.5 active:translate-y-0 h-14 px-8;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-full text-base font-bold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mnz-navy disabled:pointer-events-none disabled:opacity-50 bg-white text-mnz-navy border-none hover:bg-mnz-surface h-14 px-8 shadow-soft hover:shadow-md;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-full text-base font-medium transition-all duration-200 hover:bg-mnz-navy/5 text-mnz-navy h-12 px-6;
+  }
+
+  /* Progress Bar */
+  .step-indicator {
+    @apply h-1.5 rounded-full transition-all duration-700 ease-in-out;
+  }
+}
